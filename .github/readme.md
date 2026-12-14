@@ -19,10 +19,11 @@ catalog supplies folders, separators, mode labels, battery levels, and clocks.
 
 ### Requirements
 
-Requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
-or newer** and Git. Automatically loads [warp.wz](https://github.com/sravioli/warp.wz) and
-[warden.wz](https://github.com/sravioli/warden.wz), preferring local API
-modules. Dependency failure raises. Invalid options are logged and ignored.
+Sigil requires **WezTerm [`20230320-124340-559cb7b0`](https://wezterm.org/config/lua/wezterm.plugin/require.html)
+or newer** and Git. It loads [warp.wz](https://github.com/sravioli/warp.wz) and
+[warden.wz](https://github.com/sravioli/warden.wz) automatically and prefers
+local API modules. A dependency failure raises an error. Sigil logs and
+ignores invalid options.
 Use a suitable font for Nerd Font glyphs. Unavailable glyph keys fall back
 to text. Ribbon is an optional consumer, not a dependency.
 
@@ -60,8 +61,8 @@ local color = sigil.color "docker"
 ```
 
 Lookup trims whitespace, takes the basename, lowercases it, and resolves
-registered aliases. Known `.exe` names are aliases. Arbitrary extensions are
-not stripped. An entry has `key`, optional `name`, required `icon`, optional
+registered aliases. Known `.exe` names are aliases. Lookup does not strip
+arbitrary extensions. An entry has `key`, optional `name`, required `icon`, optional
 `color`, and optional `aliases`.
 
 The registry includes terminals and shells, editors, languages, runtimes,
@@ -83,7 +84,7 @@ local rendered = wezterm.format(items)
 ```
 
 Pass `rendered` to a status setter, or pass `items` to
-[Ribbon's `append_items`](https://github.com/sravioli/ribbon.wz).
+[ribbon's `append_items`](https://github.com/sravioli/warp.wz/blob/main/docs/ribbon.md).
 `items` returns foreground, text, then a reset by default. A custom sink or
 renderer can instead use `entry.icon` and `entry.color`.
 
@@ -156,8 +157,9 @@ types as the global formatting options.
 
 #### Option validation
 
-Options are checked against a schema when you call setup. Invalid fields are logged and ignored, and the rest still apply. Unknown keys in fixed sections log a warning.
-Set `validate = false` once your configuration is stable. Sigil then never
+When you call setup, Sigil checks the options against a schema. It logs and
+ignores invalid fields, and the rest still apply. Unknown keys in fixed
+sections log a warning. Set `validate = false` once your configuration is stable. Sigil then never
 downloads or loads warden, and uses the options exactly as written. Typos and
 wrong types then go unnoticed.
 
@@ -177,7 +179,8 @@ lookup remains. An override keyed by an alias (`neovim`) updates the entry
 it belongs to (`nvim`). Per-call `fallback`, `padding`, and `reset` override their
 global values, including explicit `false`.
 
-Sigil does not check settings or entry data against a schema.
+The schema checks the option tables only. Sigil does not check the entry
+data inside `overrides` and `symbols`.
 Supply valid color strings and an `icon` for new entries. Registration
 overwrites conflicting aliases, so avoid sharing an alias between entries.
 Updating an entry with `add` does not clean up old alias
@@ -275,6 +278,4 @@ Specs mock WezTerm and Warp and load a sibling `../warden.wz` checkout. See the
 ## License
 
 The [code license file](../LICENSE) contains GNU GPL v2. Documentation uses
-[CC BY-NC 4.0](../LICENSE-DOCS). Earlier README prose said GPL v3, which
-conflicted with the license file. This update does not change license terms
-or attribution.
+[CC BY-NC 4.0](../LICENSE-DOCS).
