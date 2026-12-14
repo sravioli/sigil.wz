@@ -2,6 +2,15 @@
 All notable changes to this project will be documented in this file. See [conventional commits](https://www.conventionalcommits.org/) for commit guidelines.
 
 - - -
+## [1.2.1](https://github.com/sravioli/sigil.wz/compare/e5a259c593c266c051a6640cbb764a8fde7cb1d8..1.2.1) - 2026-12-14
+#### Bug Fixes
+- (**registry**) apply an override named by an alias to its entry - ([9bda89a](https://github.com/sravioli/sigil.wz/commit/9bda89ac8962065c71c63777eaefa424a882d5d6)) - sravioli
+#### Continuous Integration
+- pin release actions to commit SHAs - ([b69556f](https://github.com/sravioli/sigil.wz/commit/b69556f8b6aabf133995691a7e63cc8c763743d2)) - sravioli
+- install selene from its release binary - ([e5a259c](https://github.com/sravioli/sigil.wz/commit/e5a259c593c266c051a6640cbb764a8fde7cb1d8)) - sravioli
+
+- - -
+
 ## [1.2.0](https://github.com/sravioli/sigil.wz/compare/3a1e7fba7629e61d49f15bdf4256673a347de187..1.2.0) - 2026-11-17
 #### Features
 - wrap the nerdfonts table with a broad icon catalogue - ([27b3e2f](https://github.com/sravioli/sigil.wz/commit/27b3e2f15edb0ec3b45e526d0b4cdc200840b444)) - sravioli
