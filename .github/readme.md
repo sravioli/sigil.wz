@@ -173,7 +173,8 @@ after setup. Configuration and custom entries do not persist across reloads.
 
 Maps merge recursively and lists replace, including an entry's `aliases`
 list. An empty list can remove the configured alias list, but the canonical
-lookup remains. Per-call `fallback`, `padding`, and `reset` override their
+lookup remains. An override keyed by an alias (`neovim`) updates the entry
+it belongs to (`nvim`). Per-call `fallback`, `padding`, and `reset` override their
 global values, including explicit `false`.
 
 Sigil does not check settings or entry data against a schema.

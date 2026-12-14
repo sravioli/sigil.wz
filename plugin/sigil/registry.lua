@@ -55,8 +55,10 @@ function M.reset(entries, overrides)
   if type(overrides) == "table" then
     for key, override in pairs(overrides) do
       local normalized = M.normalize(key)
-      local base = M.entries[M.aliases[normalized] or normalized] or {}
-      M.add(key, tbl.merge("force", tbl.deepcopy(base), tbl.deepcopy(override or {})))
+      -- An override named by an alias (`neovim`) updates its entry (`nvim`).
+      local canonical = M.aliases[normalized] or normalized
+      local base = M.entries[canonical] or {}
+      M.add(canonical, tbl.merge("force", tbl.deepcopy(base), tbl.deepcopy(override or {})))
     end
   end
 end

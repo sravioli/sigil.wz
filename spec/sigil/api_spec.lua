@@ -191,6 +191,14 @@ describe("sigil.wz", function()
     assert.are.equal("nf:custom_neovim", sigil.icon "editor")
   end)
 
+  it("applies an override named by an alias to the whole entry", function()
+    sigil.setup { overrides = { neovim = { color = "#ff0000" } } }
+
+    assert.are.equal("#ff0000", sigil.color "nvim")
+    assert.are.equal("#ff0000", sigil.color "neovim")
+    assert.is_nil(sigil.all().neovim)
+  end)
+
   it("registers custom entries", function()
     sigil.add("tool", {
       name = "Tool",
